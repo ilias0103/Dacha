@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ДАЧА - Электронное меню</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <!-- Логотип -->
+    <div id="logo" title="Для админа кликни здесь">
+      <h1>ДАЧА</h1>
+    </div>
+    <p>Семейный ресторан — Вкусно, как дома!</p>
+  </header>
+
+  <!-- Категории фильтр -->
+  <div id="categoryTabs" style="text-align:center; margin: 1rem 0;"></div>
+
+  <main id="menu" class="menu-container">
+    <!-- JS подгрузит блюда -->
+  </main>
+
+  <footer>
+    <p>© 2026 Ресторан ДАЧА</p>
+  </footer>
+
+  <script src="script.js"></script>
+  <script>
+    // Клик по логотипу открывает админку
+    const logo = document.getElementById("logo");
+    logo.addEventListener("click", () => {
+      const password = prompt("Введите пароль администратора:");
+      if (password === "Dacha911") {
+        window.location.href = "admin.html";
+      } else {
+        alert("Неверный пароль!");
+      }
+    });
+  </script>
+</body>
+</html>

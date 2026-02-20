@@ -1,0 +1,317 @@
+body {
+     font-family: Arial, sans-serif;
+  background: #fdf6e3;
+  color: #333;
+  margin: 0;
+  padding: 20px;
+  }
+
+  
+  
+  /* Header */
+  header {
+    text-align: center;
+    padding: 2rem 1rem;
+    background: #8A9A5B;
+    color: #FFF;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    border-bottom-left-radius: 20px;
+    border-bottom-right-radius: 20px;
+  }
+  
+  #logo h1 {
+    margin: 0;
+    font-family: 'Georgia', serif;
+    font-size: 3rem;
+    cursor: pointer;
+    transition: transform 0.2s;
+  }
+  
+  #logo h1:hover {
+    transform: scale(1.05);
+  }
+  
+  header p {
+    margin: 0.5rem 0 0;
+    font-style: italic;
+    color: #FDF6E3;
+  }
+  
+  
+  /* Меню */
+  main {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    padding: 2rem 1rem;
+  }
+  
+  /* Вертикальная карточка */
+.dish-card {
+    display: flex;
+    flex-direction: column; /* фото сверху, текст снизу */
+    background: linear-gradient(145deg, #FDF6E3, #E8E1D6);
+    border-radius: 15px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+    margin: 1rem;
+    overflow: hidden;
+    cursor: pointer;
+    width: 260px; /* ширина карточки */
+    transition: transform 0.3s, box-shadow 0.3s;
+  }
+  
+  
+  /* Фото блюда */
+  .dish-image {
+    width: 100%;
+    height: 180px; /* фиксированная высота */
+    overflow: hidden;
+    position: relative;
+  }
+  
+  .dish-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* сохраняем пропорции */
+    transition: transform 0.3s;
+  }
+  
+  
+  /* Цена поверх фото */
+  .price-tag {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background: #8A9A5B; /* оливковый */
+    color: #FFF;
+    padding: 0.4rem 0.8rem;
+    border-radius: 50px;
+    font-weight: bold;
+    font-size: 1rem;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.3);
+    transition: transform 0.2s, background 0.2s;
+  }
+  
+  /* Информация о блюде */
+  .dish-info {
+    padding: 1rem;
+    display: flex;
+    flex-direction: column;
+  }
+  
+  .dish-info h2 {
+    margin: 0;
+    color: #73844A;
+    font-family: 'Georgia', serif;
+    font-size: 1.4rem;
+  }
+  
+  .dish-info p {
+    margin-top: 0.5rem;
+    color: #555;
+    line-height: 1.4;
+    word-break: break-word;
+  }
+  
+  /* Кнопка удаления (админка) */
+  .dish-info button {
+    margin-top: 0.8rem;
+    align-self: flex-start;
+    padding: 0.4rem 0.8rem;
+    border-radius: 6px;
+    background: #8A9A5B;
+    color: white;
+    border: none;
+    cursor: pointer;
+    transition: background 0.3s;
+  }
+  
+/* Категории */
+#categoryTabs {
+  display: flex;
+  flex-wrap: nowrap; /* чтобы не переносились */
+  overflow-x: auto; /* горизонтальная прокрутка при маленьком экране */
+  padding: 0.5rem 1rem;
+  background: #FDF6E3; /* светлый фон */
+  position: sticky;
+  top: 0; /* фиксируем сверху */
+  z-index: 1000;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+#categoryTabs::-webkit-scrollbar {
+  height: 6px;
+}
+
+#categoryTabs::-webkit-scrollbar-thumb {
+  background: #8A9A5B; /* оливковый */
+  border-radius: 3px;
+}
+
+.tab-btn {
+  flex: 0 0 auto; /* чтобы кнопки не растягивались */
+  margin-right: 0.5rem;
+  padding: 0.5rem 1rem;
+  border: none;
+  border-radius: 20px;
+  background: #8A9A5B; /* оливковый */
+  color: #FFF;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.tab-btn:hover {
+  background: #73844A; /* чуть светлее оливковый */
+  transform: scale(1.05);
+}
+
+.tab-btn.active {
+  background: #F6E8C3; /* кремовый */
+  color: #73844A; /* оливковый текст */
+  box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+}
+
+.admin-panel h1 {
+  text-align: center;
+  color: #4a5d23;
+}
+
+.admin-section {
+  background: #fff;
+  padding: 15px 20px;
+  margin-bottom: 20px;
+  border-radius: 10px;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+
+.admin-section h2 {
+  margin-top: 0;
+  color: #73844A;
+}
+
+.category-add {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.category-add input {
+  flex: 1;
+  padding: 5px 10px;
+  border-radius: 5px;
+  border: 1px solid #ccc;
+}
+
+.category-add button {
+  padding: 5px 15px;
+  border: none;
+  background: #73844A;
+  color: #fff;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.category-add button:hover {
+  background: #5f6d38;
+}
+
+.category-list {
+  list-style: none;
+  padding-left: 0;
+}
+
+.category-list li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 5px 0;
+  border-bottom: 1px solid #eee;
+}
+
+.category-list button {
+  padding: 2px 8px;
+  border: none;
+  background: #e74c3c;
+  color: #fff;
+  border-radius: 3px;
+  cursor: pointer;
+}
+
+.category-list button:hover {
+  background: #c0392b;
+}
+
+.dish-form .form-group {
+  margin-bottom: 10px;
+}
+
+.dish-form label {
+  display: block;
+  margin-bottom: 5px;
+}
+
+.dish-form input[type="text"],
+.dish-form input[type="number"],
+.dish-form select,
+.dish-form textarea {
+  width: 100%;
+  padding: 7px 10px;
+  border-radius: 5px;
+  border: 1px solid #ccc;
+}
+
+.dish-form button {
+  padding: 8px 20px;
+  background: #73844A;
+  color: #fff;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.dish-form button:hover {
+  background: #5f6d38;
+}
+
+.preview {
+  display: block;
+  margin-top: 10px;
+  max-width: 200px;
+  max-height: 150px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+}
+
+.admin-menu {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+}
+
+
+
+  
+  /* Адаптивность */
+  @media (max-width: 768px) {
+    .dish-card {
+      width: 45%;
+    }
+  }
+  
+  @media (max-width: 480px) {
+    .dish-card {
+      width: 90%;
+    }
+  }
+  
+  /* Footer */
+  footer {
+    text-align: center;
+    padding: 1rem;
+    background: #8A9A5B;
+    color: #FFF;
+    font-style: italic;
+    border-top-left-radius: 20px;
+    border-top-right-radius: 20px;
+  }
